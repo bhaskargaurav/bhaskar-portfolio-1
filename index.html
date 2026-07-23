@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programmer Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+    background:#0d1117;
+    color:white;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#00e5ff22;
+    border-radius:50%;
+    filter:blur(120px);
+    top:-150px;
+    right:-150px;
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:#7c3aed22;
+    border-radius:50%;
+    filter:blur(120px);
+    bottom:-150px;
+    left:-150px;
+    z-index:-2;
+}
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+    backdrop-filter:blur(15px);
+    background:#11182799;
+    z-index:100;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#00e5ff;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00e5ff;
+}
+
+section{
+    padding:100px 10%;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:50px;
+}
+
+.hero-text{
+    flex:1;
+}
+
+.hero-text h3{
+    color:#00e5ff;
+    margin-bottom:10px;
+}
+
+.hero-text h1{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.hero-text h2{
+    color:#999;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    max-width:550px;
+    line-height:1.8;
+    color:#cfcfcf;
+}
+
+.buttons{
+    margin-top:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    margin-right:15px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.primary{
+    background:#00e5ff;
+    color:black;
+}
+
+.secondary{
+    border:2px solid #00e5ff;
+    color:#00e5ff;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+.hero-image{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.circle{
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#00e5ff,#7c3aed);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:120px;
+    font-weight:bold;
+    box-shadow:0 0 60px #00e5ff55;
+}
+
+.title{
+    font-size:40px;
+    margin-bottom:40px;
+    color:#00e5ff;
+}
+
+.about{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+}
+
+.card{
+    background:#161b22;
+    padding:30px;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.skill{
+    background:#161b22;
+    padding:20px;
+    border-radius:15px;
+}
+
+.progress{
+    height:10px;
+    background:#333;
+    margin-top:10px;
+    border-radius:20px;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    background:linear-gradient(to right,#00e5ff,#7c3aed);
+    border-radius:20px;
+}
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.project{
+    background:#161b22;
+    padding:25px;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.project:hover{
+    transform:scale(1.04);
+}
+
+.project h3{
+    color:#00e5ff;
+    margin-bottom:10px;
+}
+
+.contact{
+    text-align:center;
+}
+
+.contact a{
+    color:#00e5ff;
+    text-decoration:none;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#aaa;
+}
+
+.fade{
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.cursor{
+    color:#00e5ff;
+}
+
+@media(max-width:900px){
+
+.hero{
+    text-align:center;
+}
+
+.hero-image{
+    order:-1;
+}
+
+.hero-text h1{
+    font-size:45px;
+}
+
+nav{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav ul{
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.circle{
+    width:260px;
+    height:260px;
+    font-size:90px;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+<div class="logo">&lt;/&gt; Portfolio</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-text fade">
+<h3>Hello 👋 I'm</h3>
+<h1>Bhaskar</h1>
+
+<h2>
+I'm a <span id="typing" class="cursor"></span>
+</h2>
+
+<p>
+Passionate Network Engineer who loves Tech.
+</p>
+
+<div class="buttons">
+<a href="#" class="btn primary">Download Resume</a>
+<a href="#projects" class="btn secondary">View Projects</a>
+</div>
+
+</div>
+
+<div class="hero-image fade">
+<div class="circle">&lt;/&gt;</div>
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="title fade">About Me</h2>
+
+<div class="about">
+
+<div class="card fade">
+<h3>Who Am I?</h3>
+<br>
+<p>
+I am a software developer and programmer with
+a passion for creating beautiful, responsive,
+and high-performance applications.
+I enjoy learning new technologies and turning
+ideas into reality.
+</p>
+</div>
+
+<div class="card fade">
+<h3>Experience</h3>
+<br>
+<p>
+✔ Web Development<br><br>
+✔ Software Development<br><br>
+✔ Problem Solving<br><br>
+✔ APIs & Databases<br><br>
+✔ UI/UX Design
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="title fade">Skills</h2>
+
+<div class="skills">
+
+<div class="skill fade">
+HTML
+<div class="progress">
+<span style="width:95%"></span>
+</div>
+</div>
+
+<div class="skill fade">
+CSS
+<div class="progress">
+<span style="width:90%"></span>
+</div>
+</div>
+
+<div class="skill fade">
+JavaScript
+<div class="progress">
+<span style="width:88%"></span>
+</div>
+</div>
+
+<div class="skill fade">
+Python
+<div class="progress">
+<span style="width:92%"></span>
+</div>
+</div>
+
+<div class="skill fade">
+Java
+<div class="progress">
+<span style="width:85%"></span>
+</div>
+</div>
+
+<div class="skill fade">
+C++
+<div class="progress">
+<span style="width:80%"></span>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="title fade">Projects</h2>
+
+<div class="projects">
+
+<div class="project fade">
+<h3>Portfolio Website</h3>
+<p>
+Modern responsive portfolio website using HTML, CSS and JavaScript.
+</p>
+</div>
+
+<div class="project fade">
+<h3>Task Manager</h3>
+<p>
+Full-stack task management application with authentication.
+</p>
+</div>
+
+<div class="project fade">
+<h3>Weather App</h3>
+<p>
+Weather application using REST API with beautiful UI.
+</p>
+</div>
+
+<div class="project fade">
+<h3>Chat Application</h3>
+<p>
+Real-time messaging application using WebSockets.
+</p>
+</div>
+
+<div class="project fade">
+<h3>E-Commerce Website</h3>
+<p>
+Shopping platform with payment integration.
+</p>
+</div>
+
+<div class="project fade">
+<h3>AI Assistant</h3>
+<p>
+AI-powered chatbot using modern APIs.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="title fade">Contact</h2>
+
+<div class="contact fade">
+
+<h3>Email</h3>
+<p>
+<a href="mailto:your@email.com">your@email.com</a>
+</p>
+
+<br>
+
+<h3>GitHub</h3>
+<p>
+<a href="#">github.com/yourusername</a>
+</p>
+
+<br>
+
+<h3>LinkedIn</h3>
+<p>
+<a href="#">linkedin.com/in/yourusername</a>
+</p>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Your Name • Built with HTML, CSS & JavaScript
+</footer>
+
+<script>
+const words=[
+"Programmer",
+"Web Developer",
+"Software Engineer",
+"Problem Solver",
+"Tech Enthusiast"
+];
+
+let i=0;
+let j=0;
+let deleting=false;
+
+function type(){
+
+const current=words[i];
+const element=document.getElementById("typing");
+
+if(!deleting){
+element.textContent=current.substring(0,j++);
+if(j>current.length){
+deleting=true;
+setTimeout(type,1200);
+return;
+}
+}
+else{
+element.textContent=current.substring(0,j--);
+if(j<0){
+deleting=false;
+i=(i+1)%words.length;
+}
+}
+
+setTimeout(type,deleting?50:120);
+
+}
+
+type();
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".fade").forEach(el=>{
+observer.observe(el);
+});
+
+window.addEventListener("scroll",()=>{
+
+document.querySelector(".logo").style.transform=
+`rotate(${window.scrollY/15}deg)`;
+
+});
+</script>
+
+</body>
+</html>
